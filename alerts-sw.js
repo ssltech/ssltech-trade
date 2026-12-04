@@ -1,0 +1,1 @@
+self.addEventListener('notificationclick',e=>{e.notification.close();e.waitUntil(clients.matchAll({type:'window',includeUncontrolled:true}).then(list=>{for(const c of list){if(c.url.startsWith(self.registration.scope))return c.focus()}return clients.openWindow(self.registration.scope)}))});
